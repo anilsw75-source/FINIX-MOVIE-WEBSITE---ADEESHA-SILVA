@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Center & My List — FINIX | SILVA INDUSTRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/finix.css" />
+</head>
+<body class="relative selection:bg-[#ff2e4c] selection:text-white">
+  <div class="ambient-backdrop"></div>
+  <div id="finix-nav-root"></div>
+
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-12">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#ff2e4c]/15 border border-[#ff2e4c]/30 text-[#ff2e4c] text-[11px] font-extrabold tracking-widest uppercase mb-3">FINIX HUB • SILVA INDUSTRY</span>
+        <h1 class="font-display font-black text-3xl sm:text-5xl text-white" data-i18n="hub_title">Download Center & My List</h1>
+        <p class="text-slate-400 text-sm sm:text-base mt-1.5" data-i18n="hub_subtitle"></p>
+      </div>
+      <button onclick="clearDownloadsHistory()" class="self-start md:self-end px-4 py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-500/40 text-xs font-bold text-slate-300 hover:text-white transition" data-i18n="hub_clear_history">Clear History</button>
+    </div>
+
+    <!-- 4 Telemetry KPI Cards (Inspired by Streamit, reimagined cleanly) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="hub_stat_downloads">Completed Downloads</span>
+          <span class="w-8 h-8 rounded-xl bg-[#ff2e4c]/20 text-[#ff2e4c] flex items-center justify-center text-sm font-bold">↓</span>
+        </div>
+        <p id="kpi-downloads" class="font-display font-black text-3xl text-white mt-3">0</p>
+        <p class="text-[11px] text-emerald-400 mt-1 font-semibold">● Ready in Library</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="hub_stat_watchlist">Saved in Watchlist</span>
+          <span class="w-8 h-8 rounded-xl bg-[#f5b942]/20 text-[#f5b942] flex items-center justify-center text-sm font-bold">★</span>
+        </div>
+        <p id="kpi-watchlist" class="font-display font-black text-3xl text-white mt-3">0</p>
+        <p class="text-[11px] text-slate-400 mt-1">Synced Across Pages</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="hub_stat_bandwidth">CDN Peak Speed</span>
+          <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm font-bold">⚡</span>
+        </div>
+        <p class="font-display font-black text-3xl text-white mt-3">180 MB/s</p>
+        <p class="text-[11px] text-cyan-400 mt-1 font-semibold">Asia Edge Mirror (LK)</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="hub_stat_countries">Global Regions</span>
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm font-bold">🌍</span>
+        </div>
+        <p class="font-display font-black text-3xl text-white mt-3">10+</p>
+        <p class="text-[11px] text-slate-400 mt-1">SILVA INDUSTRY Curated</p>
+      </div>
+    </section>
+
+    <!-- Active & Completed Downloads Table -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white" data-i18n="hub_active_queue">Active & Recent Downloads</h2>
+        <a href="movies.html" class="text-xs font-bold text-[#ff2e4c] hover:text-white">+ Add More Movies</a>
+      </div>
+      <div id="downloads-queue-container"></div>
+    </section>
+
+    <!-- Saved Watchlist -->
+    <section class="space-y-5">
+      <h2 class="font-display font-extrabold text-2xl text-white" data-i18n="hub_my_watchlist">My Saved Watchlist</h2>
+      <div id="watchlist-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+    </section>
+
+    <!-- SILVA INDUSTRY Platform Analytics & Regional Distribution -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-7 space-y-5">
+        <h3 class="font-display font-extrabold text-xl text-white" data-i18n="hub_analytics_title">SILVA INDUSTRY Global Cinema Insights</h3>
+        <div id="region-bars" class="space-y-3.5"></div>
+      </div>
+
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 space-y-5">
+        <h3 class="font-display font-extrabold text-xl text-white">Recently Viewed</h3>
+        <div id="recent-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="finix-footer-root"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function clearDownloadsHistory() {
+      window.saveDownloads([]);
+      window.showToast("Download history cleared", "info");
+      renderHub();
+    }
+
+    function removeDownloadItem(uid) {
+      const next = window.getDownloads().filter((d) => d.uid !== uid);
+      window.saveDownloads(next);
+      renderHub();
+    }
+
+    function renderHub() {
+      const downloads = window.getDownloads();
+      const watchlistIds = window.getWatchlist();
+      const recentIds = window.getRecentViews();
+
+      document.getElementById("kpi-downloads").textContent = downloads.length;
+      document.getElementById("kpi-watchlist").textContent = watchlistIds.length;
+
+      // Downloads Queue Table
+      const dlWrap = document.getElementById("downloads-queue-container");
+      if (!downloads.length) {
+        dlWrap.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <p class="text-slate-400 text-sm" data-i18n="hub_empty_queue">${window.t("hub_empty_queue")}</p>
+            <a href="movie.html?id=oppenheimer#download-studio" class="btn-finix inline-block px-5 py-2.5 rounded-xl text-xs font-bold">Launch Download Studio</a>
+          </div>
+        `;
+      } else {
+        dlWrap.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-400 text-[11px] uppercase tracking-wider">
+                  <th class="pb-3 pr-4">Title</th>
+                  <th class="pb-3 pr-4">Quality</th>
+                  <th class="pb-3 pr-4">Size</th>
+                  <th class="pb-3 pr-4">Subtitle</th>
+                  <th class="pb-3 pr-4">Status</th>
+                  <th class="pb-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                ${downloads.map((d) => `
+                  <tr class="hover:bg-white/[0.03] transition">
+                    <td class="py-3.5 pr-4 font-display font-bold text-white">${window.FINIX_LANG === "si" && d.title_si ? d.title_si : d.title}</td>
+                    <td class="py-3.5 pr-4"><span class="px-2 py-0.5 rounded bg-[#ff2e4c]/20 text-[#ff8fa3] font-bold text-xs">${d.quality}</span></td>
+                    <td class="py-3.5 pr-4 text-slate-300">${d.size}</td>
+                    <td class="py-3.5 pr-4 text-slate-300">${d.subtitle}</td>
+                    <td class="py-3.5 pr-4"><span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold text-xs"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Completed</span></td>
+                    <td class="py-3.5 text-right">
+                      <button onclick="removeDownloadItem(${d.uid})" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-xs text-slate-400 hover:text-rose-300 transition">Remove</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // Watchlist Grid
+      const wlGrid = document.getElementById("watchlist-grid");
+      const wlItems = watchlistIds.map((id) => window.FINIX_ALL_ITEMS.find((x) => x.id === id)).filter(Boolean);
+      if (!wlItems.length) {
+        wlGrid.className = "glass-panel rounded-2xl p-8 text-center text-sm text-slate-400";
+        wlGrid.innerHTML = `<p data-i18n="hub_empty_watchlist">${window.t("hub_empty_watchlist")}</p>`;
+      } else {
+        wlGrid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4";
+        wlGrid.innerHTML = wlItems.map((m) => window.renderMovieCard(m)).join("");
+      }
+
+      // Regional Distribution Bars
+      const counts = {};
+      window.FINIX_ALL_ITEMS.forEach((m) => { counts[m.country] = (counts[m.country] || 0) + 1; });
+      const topRegions = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const maxVal = Math.max(...topRegions.map((r) => r[1]), 1);
+
+      document.getElementById("region-bars").innerHTML = topRegions.map(([country, count]) => {
+        const info = window.getCountryInfo(country);
+        const pct = Math.round((count / maxVal) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-slate-200">${info.flag} ${window.FINIX_LANG === "si" ? info.name_si : info.name_en}</span>
+              <span class="text-[#f5b942]">${count} Titles</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-[#ff2e4c] to-[#f5b942]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Recently Viewed
+      const recItems = recentIds.map((id) => window.FINIX_ALL_ITEMS.find((x) => x.id === id)).filter(Boolean).slice(0, 5);
+      document.getElementById("recent-list").innerHTML = recItems.map((item) => {
+        const url = item.type === "series" ? `series.html?open=${item.id}` : `movie.html?id=${item.id}`;
+        const c = window.getCountryInfo(item.country);
+        return `
+          <a href="${url}" class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/10 border border-white/5 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${item.heroImage || window.generatePosterSvgUri(item)}" alt="${item.title}" class="w-11 h-14 object-cover rounded-xl shrink-0"/>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-sm text-white truncate">${window.getLocalizedTitle(item)}</p>
+                <p class="text-[11px] text-slate-400">${c.flag} ${item.country} • ${item.year}</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#f5b942] shrink-0">★ ${item.rating.toFixed(1)}</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initFinixShell("downloads");
+      renderHub();
+      window.addEventListener("finix:langchange", renderHub);
+      window.addEventListener("finix:statechange", renderHub);
+    });
+  </script>
+</body>
+</html>

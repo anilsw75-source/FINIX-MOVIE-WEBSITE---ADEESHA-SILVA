@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Series & Anime — FINIX | SILVA INDUSTRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/finix.css" />
+</head>
+<body class="relative selection:bg-[#ff2e4c] selection:text-white">
+  <div class="ambient-backdrop"></div>
+  <div id="finix-nav-root"></div>
+
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5b942]/15 border border-[#f5b942]/30 text-[#f5b942] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+          <span>📺 Complete Season Packs & Episode Downloads</span>
+        </div>
+        <h1 class="font-display font-black text-3xl sm:text-5xl text-white" data-i18n="series_title">Global TV Series & Anime</h1>
+        <p class="text-slate-400 text-sm sm:text-base mt-1.5" data-i18n="series_subtitle"></p>
+      </div>
+      <div id="series-country-tabs" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Series Grid -->
+    <div id="series-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- Season & Episode Download Modal -->
+  <div id="season-modal" class="hidden fixed inset-0 z-[92] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-3xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl max-h-[88vh] flex flex-col">
+      <div id="season-modal-header" class="px-6 py-4 border-b border-white/10 flex items-center justify-between"></div>
+      <div id="season-modal-body" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <div id="finix-footer-root"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let activeCountry = "all";
+
+    function renderSeriesPage() {
+      const countries = ["all", "USA", "Sri Lanka", "South Korea", "Japan", "Spain", "Germany", "UK", "France"];
+      document.getElementById("series-country-tabs").innerHTML = countries.map((c) => {
+        const info = c === "all" ? { flag: "🌍", label: window.t("filter_all_countries") } : { flag: window.getCountryInfo(c).flag, label: c };
+        const active = activeCountry === c;
+        return `
+          <button onclick="activeCountry='${c}'; renderSeriesPage();" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${active ? "bg-[#ff2e4c] border-[#ff2e4c] text-white" : "glass-panel text-slate-300 hover:text-white border-white/10"}">
+            ${info.flag} ${info.label}
+          </button>
+        `;
+      }).join("");
+
+      const list = window.FINIX_SERIES.filter((s) => activeCountry === "all" || s.country === activeCountry);
+      document.getElementById("series-grid").innerHTML = list.map((s) => {
+        const c = window.getCountryInfo(s.country);
+        const syn = window.FINIX_LANG === "si" ? s.synopsis_si : s.synopsis_en;
+        return `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] bg-[#0a0c14] overflow-hidden">
+              <img src="${window.generatePosterSvgUri(s)}" alt="${s.title}" class="w-full h-full object-cover object-center"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0f17] via-black/30 to-transparent"></div>
+              <div class="absolute top-3 left-3 right-3 flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold badge-4k">${s.maxQuality}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black/75 text-xs font-bold text-[#f5b942] border border-white/10">${c.flag} ★ ${s.rating.toFixed(1)}</span>
+              </div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <h3 class="font-display font-extrabold text-xl text-white">${window.getLocalizedTitle(s)}</h3>
+                <p class="text-xs text-slate-300 mt-0.5">${s.seasons} ${window.t("series_seasons")} • ${s.episodes} ${window.t("series_episodes")} • ${s.year}</p>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${syn}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${s.genres.map((g) => `<span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-slate-300">${g}</span>`).join("")}
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button onclick="openSeasonModal('${s.id}')" class="btn-finix flex-1 py-2.5 rounded-xl text-xs font-extrabold">${window.t("series_download_pack")}</button>
+                <button onclick="window.toggleWatchlist('${s.id}')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">+</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openSeasonModal(id, seasonNum = 1) {
+      const s = window.FINIX_SERIES.find((x) => x.id === id);
+      if (!s) return;
+      const modal = document.getElementById("season-modal");
+      modal.classList.remove("hidden");
+
+      const c = window.getCountryInfo(s.country);
+      document.getElementById("season-modal-header").innerHTML = `
+        <div>
+          <h3 class="font-display font-black text-xl text-white">${window.getLocalizedTitle(s)}</h3>
+          <p class="text-xs text-slate-400">${c.flag} ${s.country} • ${s.seasons} ${window.t("series_seasons")} • Sinhala & English Subtitles</p>
+        </div>
+        <button onclick="document.getElementById('season-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-white/20">✕</button>
+      `;
+
+      const seasonButtons = Array.from({ length: s.seasons }, (_, i) => i + 1).map((n) => `
+        <button onclick="openSeasonModal('${s.id}', ${n})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${n === seasonNum ? "bg-[#ff2e4c] border-[#ff2e4c] text-white" : "bg-white/5 border-white/10 text-slate-300 hover:text-white"}">Season ${n}</button>
+      `).join("");
+
+      const epCount = Math.min(10, Math.ceil(s.episodes / s.seasons));
+      const episodesHtml = Array.from({ length: epCount }, (_, i) => i + 1).map((ep) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#ff2e4c]/40 transition">
+          <div>
+            <p class="font-display font-bold text-sm text-white">S0${seasonNum}E${ep < 10 ? "0" + ep : ep} — Episode ${ep}</p>
+            <p class="text-[11px] text-slate-400">${s.runtime} min • Sinhala & English .SRT • 1080p / ${s.maxQuality}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="queueSeriesDownload('${s.id}', 'S0${seasonNum}E${ep < 10 ? "0" + ep : ep}', '1080p', '480 MB')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">1080p</button>
+            <button onclick="queueSeriesDownload('${s.id}', 'S0${seasonNum}E${ep < 10 ? "0" + ep : ep}', '${s.maxQuality}', '950 MB')" class="btn-finix px-3.5 py-1.5 rounded-lg text-xs font-bold">${s.maxQuality} ↓</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("season-modal-body").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">${seasonButtons}</div>
+          <button onclick="queueSeriesDownload('${s.id}', 'Season ${seasonNum} Full ZIP', '${s.maxQuality}', '${(s.baseSizeGB / s.seasons).toFixed(1)} GB')" class="btn-gold px-4 py-2 rounded-xl text-xs font-extrabold">
+            ⬇ Download Season ${seasonNum} Full Pack
+          </button>
+        </div>
+        <div class="space-y-2.5">${episodesHtml}</div>
+      `;
+    }
+
+    function queueSeriesDownload(id, label, quality, size) {
+      const s = window.FINIX_SERIES.find((x) => x.id === id);
+      const list = window.getDownloads();
+      list.unshift({
+        uid: Date.now(),
+        id: s.id,
+        title: `${s.title} (${label})`,
+        title_si: `${s.title_si || s.title} (${label})`,
+        quality,
+        size,
+        subtitle: "Sinhala + English (.srt)",
+        server: "FINIX Asia Edge (LK)",
+        date: new Date().toLocaleString()
+      });
+      window.saveDownloads(list.slice(0, 20));
+      window.showToast(`Started download: ${s.title} ${label} [${quality}]`, "gold");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initFinixShell("series");
+      renderSeriesPage();
+
+      const openId = new URLSearchParams(window.location.search).get("open");
+      if (openId) openSeasonModal(openId);
+
+      document.getElementById("season-modal").addEventListener("click", (e) => {
+        if (e.target.id === "season-modal") e.target.classList.add("hidden");
+      });
+
+      window.addEventListener("finix:langchange", renderSeriesPage);
+    });
+  </script>
+</body>
+</html>

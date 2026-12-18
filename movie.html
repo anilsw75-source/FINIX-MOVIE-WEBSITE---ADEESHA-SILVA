@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Details & Download Studio — FINIX | SILVA INDUSTRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/finix.css" />
+</head>
+<body class="relative selection:bg-[#ff2e4c] selection:text-white">
+  <div class="ambient-backdrop"></div>
+  <div id="finix-nav-root"></div>
+
+  <!-- CINEMATIC BACKDROP HEADER -->
+  <section class="relative pt-24 pb-12 overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 z-0">
+      <img id="detail-backdrop" src="assets/images/hero-epic.jpg" alt="" class="w-full h-full object-cover opacity-40 blur-[2px] scale-105" />
+      <div class="hero-vignette absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="movies.html" class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white mb-6 px-3.5 py-2 rounded-xl glass-panel transition">
+        <span>←</span>
+        <span data-i18n="detail_back">Back to Catalog</span>
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Poster Card -->
+        <div class="lg:col-span-3 max-w-[260px] mx-auto lg:mx-0 w-full">
+          <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#0b0d14]">
+            <img id="detail-poster" src="" alt="" class="w-full aspect-[3/4.4] object-cover" />
+          </div>
+        </div>
+
+        <!-- Movie Metadata -->
+        <div class="lg:col-span-9 space-y-5">
+          <div id="detail-badges" class="flex flex-wrap items-center gap-2"></div>
+          <h1 id="detail-title" class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-white leading-tight"></h1>
+          <p id="detail-tagline" class="text-sm sm:text-base font-semibold text-[#f5b942] italic"></p>
+          <p id="detail-synopsis" class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed"></p>
+
+          <!-- Specs Grid -->
+          <div id="detail-specs" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-3xl"></div>
+
+          <!-- Cast Pills -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" data-i18n="detail_cast">Starring Cast</p>
+            <div id="detail-cast" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Primary Hero Actions -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#download-studio" class="btn-finix px-6 py-3.5 rounded-2xl text-sm font-extrabold flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+              <span data-i18n="dl_studio_title">FINIX Download Studio</span>
+            </a>
+            <button id="detail-trailer-btn" class="px-5 py-3.5 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center gap-2 transition">
+              <svg class="w-5 h-5 text-[#f5b942]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span data-i18n="hero_trailer">Watch Trailer</span>
+            </button>
+            <button id="detail-list-btn" class="px-5 py-3.5 rounded-2xl text-sm font-bold bg-black/50 hover:bg-white/15 border border-white/15 text-white flex items-center gap-2 transition"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE: DOWNLOAD STUDIO + SCREENSHOTS + WATCH NEXT -->
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14 mt-10">
+
+    <!-- FINIX DOWNLOAD STUDIO (Premium Downloading Interface) -->
+    <section id="download-studio" class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/15 relative overflow-hidden">
+      <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#ff2e4c]/12 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5b942]/15 border border-[#f5b942]/30 text-[#f5b942] text-[10px] font-extrabold tracking-widest uppercase mb-2">
+            <span>⚡ FINIX ULTRA DOWNLOAD ENGINE • SILVA INDUSTRY</span>
+          </div>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-white" data-i18n="dl_studio_title">FINIX Download Studio</h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="dl_studio_sub"></p>
+        </div>
+        <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-black/40 border border-white/10">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div class="text-xs">
+            <p class="text-slate-400">Mirror Bandwidth</p>
+            <p class="font-display font-extrabold text-white">Up to 180 MB/s</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-7">
+        <!-- Left Configuration Steps -->
+        <div class="lg:col-span-8 space-y-7">
+          <!-- Step 1: Video Quality Cards -->
+          <div>
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-3" data-i18n="dl_step_quality">1. Select Video Quality</h3>
+            <div id="quality-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+          </div>
+
+          <!-- Step 2: Subtitles & Audio -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-2.5" data-i18n="dl_step_sub">2. Audio & Subtitle Track</h3>
+              <select id="dl-sub-select" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#ff2e4c]"></select>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-2.5">Audio Stream</h3>
+              <select id="dl-audio-select" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#ff2e4c]"></select>
+            </div>
+          </div>
+
+          <!-- Step 3: CDN Mirror Server -->
+          <div>
+            <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-3" data-i18n="dl_step_server">3. High-Speed Mirror Server</h3>
+            <div id="server-selector-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Right Summary & Live Download Controller -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-[#090b12] border border-white/15 p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-slate-400">Selected Package</p>
+                <p id="summary-filename" class="font-display font-bold text-white text-sm mt-0.5 truncate max-w-[230px]">Oppenheimer.2023.1080p.mkv</p>
+              </div>
+              <span id="summary-quality-badge" class="px-2.5 py-1 rounded-lg bg-[#ff2e4c] text-white text-xs font-extrabold">1080p</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400" data-i18n="dl_estimated_size">Estimated File Size</span>
+                <span id="summary-size" class="font-bold text-white">2.40 GB</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400" data-i18n="dl_codec_info">Video Codec</span>
+                <span id="summary-codec" class="font-bold text-[#f5b942]">x265 HEVC 10-bit</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Subtitle</span>
+                <span id="summary-sub" class="font-bold text-emerald-400">Sinhala (.srt)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Server</span>
+                <span id="summary-server" class="font-bold text-cyan-400">FINIX Asia Edge (LK)</span>
+              </div>
+            </div>
+
+            <!-- Live Download Progress Panel (Hidden until started) -->
+            <div id="live-dl-panel" class="hidden p-4 rounded-xl bg-white/5 border border-white/10 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span id="live-dl-status" class="font-bold text-white" data-i18n="dl_active_progress">Downloading...</span>
+                <span id="live-dl-pct" class="font-display font-black text-[#f5b942]">0%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-black/60 overflow-hidden">
+                <div id="live-dl-bar" class="h-full w-0 bg-gradient-to-r from-[#ff2e4c] to-[#f5b942] progress-striped rounded-full transition-all duration-150"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span id="live-dl-speed">0 MB/s</span>
+                <span id="live-dl-eta">ETA --s</span>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button id="btn-pause-dl" onclick="togglePauseDownload()" class="flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition" data-i18n="dl_pause">Pause</button>
+                <button onclick="cancelActiveDownload()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-xs font-bold text-rose-300 transition" data-i18n="dl_cancel">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5 pt-1">
+              <button onclick="startSimulatedDownload()" class="btn-finix w-full py-3.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                <span data-i18n="dl_start_btn">Start Direct Download</span>
+              </button>
+              <button onclick="downloadSampleSubtitleFile()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition flex items-center justify-center gap-2">
+                <span>📝</span>
+                <span data-i18n="dl_sub_pack">Download .SRT Subtitles</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS / CINEMA STILLS -->
+    <section>
+      <h2 class="font-display font-extrabold text-2xl text-white mb-5" data-i18n="detail_screenshots">Cinema Stills & Previews</h2>
+      <div id="screenshots-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- WATCH NEXT -->
+    <section>
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-display font-extrabold text-2xl text-white" data-i18n="detail_watch_next">More Like This</h2>
+        <a href="movies.html" class="text-xs font-bold text-[#ff2e4c] hover:text-white" data-i18n="sec_view_all">View All →</a>
+      </div>
+      <div id="watch-next-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+    </section>
+
+  </main>
+
+  <div id="finix-footer-root"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const SERVERS = [
+      { id: "asia", name: "FINIX Asia Edge (LK)", ping: "18 ms", speed: "180 MB/s", tag: "Fastest" },
+      { id: "global", name: "Global Direct CDN", ping: "42 ms", speed: "140 MB/s", tag: "Stable" },
+      { id: "cloud", name: "SILVA Cloud Mirror", ping: "55 ms", speed: "110 MB/s", tag: "Backup" }
+    ];
+
+    let currentMovie = null;
+    let selectedQuality = "1080p";
+    let selectedServer = SERVERS[0].id;
+    let dlInterval = null;
+    let dlProgress = 0;
+    let dlPaused = false;
+
+    function getMovieFromUrl() {
+      const id = new URLSearchParams(window.location.search).get("id");
+      return window.FINIX_MOVIES.find((m) => m.id === id) || window.FINIX_MOVIES[0];
+    }
+
+    function renderMovieDetails() {
+      const m = currentMovie;
+      const country = window.getCountryInfo(m.country);
+      const inList = window.isInWatchlist(m.id);
+
+      document.title = `${m.title} — FINIX Download Studio | SILVA INDUSTRY`;
+      document.getElementById("detail-backdrop").src = m.heroImage || window.generatePosterSvgUri(m);
+      document.getElementById("detail-poster").src = m.heroImage || window.generatePosterSvgUri(m);
+      document.getElementById("detail-title").textContent = window.getLocalizedTitle(m);
+      document.getElementById("detail-tagline").textContent = window.FINIX_LANG === "si" ? m.tagline_si : m.tagline_en;
+      document.getElementById("detail-synopsis").textContent = window.FINIX_LANG === "si" ? m.synopsis_si : m.synopsis_en;
+
+      document.getElementById("detail-badges").innerHTML = `
+        <span class="px-3 py-1 rounded-lg bg-[#f5b942] text-[#07080d] font-extrabold text-xs">★ ${m.rating.toFixed(1)} IMDb</span>
+        <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-bold">${country.flag} ${window.FINIX_LANG === "si" ? country.name_si : country.name_en}</span>
+        <span class="px-3 py-1 rounded-lg bg-[#ff2e4c]/25 border border-[#ff2e4c]/50 text-[#ff8fa3] text-xs font-extrabold">${m.maxQuality}</span>
+        ${m.genres.map((g) => `<span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-slate-200">${g}</span>`).join("")}
+      `;
+
+      document.getElementById("detail-specs").innerHTML = `
+        <div class="glass-panel rounded-xl p-3">
+          <p class="text-[11px] text-slate-400" data-i18n="detail_director">${window.t("detail_director")}</p>
+          <p class="font-bold text-xs sm:text-sm text-white mt-0.5 truncate">${m.director}</p>
+        </div>
+        <div class="glass-panel rounded-xl p-3">
+          <p class="text-[11px] text-slate-400" data-i18n="detail_runtime">${window.t("detail_runtime")}</p>
+          <p class="font-bold text-xs sm:text-sm text-white mt-0.5">${m.runtime} ${window.t("min_unit")} (${m.year})</p>
+        </div>
+        <div class="glass-panel rounded-xl p-3">
+          <p class="text-[11px] text-slate-400" data-i18n="detail_country">${window.t("detail_country")}</p>
+          <p class="font-bold text-xs sm:text-sm text-white mt-0.5">${country.flag} ${m.country}</p>
+        </div>
+        <div class="glass-panel rounded-xl p-3">
+          <p class="text-[11px] text-slate-400" data-i18n="detail_audio">${window.t("detail_audio")}</p>
+          <p class="font-bold text-xs sm:text-sm text-white mt-0.5 truncate">${m.audio.join(", ")}</p>
+        </div>
+      `;
+
+      document.getElementById("detail-cast").innerHTML = m.cast.map((actor) => `
+        <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-200">${actor}</span>
+      `).join("");
+
+      document.getElementById("detail-trailer-btn").onclick = () => window.openTrailerModal(m.id);
+
+      const listBtn = document.getElementById("detail-list-btn");
+      listBtn.innerHTML = `<span>${inList ? "✓" : "+"}</span><span>${inList ? window.t("hero_in_list") : window.t("hero_add_list")}</span>`;
+      listBtn.onclick = () => {
+        window.toggleWatchlist(m.id);
+        renderMovieDetails();
+      };
+
+      // Screenshots
+      const stills = [
+        m.heroImage || window.generatePosterSvgUri(m),
+        "assets/images/hero-epic.jpg",
+        "assets/images/hero-scifi.jpg",
+        "assets/images/hero-action.jpg"
+      ];
+      document.getElementById("screenshots-grid").innerHTML = stills.map((src, idx) => `
+        <div onclick="window.openTrailerModal('${m.id}')" class="group relative rounded-2xl overflow-hidden aspect-video border border-white/10 cursor-pointer bg-[#0a0c14]">
+          <img src="${src}" alt="Scene ${idx + 1}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-500"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          <span class="absolute bottom-2.5 left-3 text-[11px] font-bold text-white/90">Scene Preview 0${idx + 1} • 4K Still</span>
+        </div>
+      `).join("");
+
+      // Watch Next
+      const related = window.FINIX_MOVIES.filter((x) => x.id !== m.id && (x.country === m.country || x.genres.some((g) => m.genres.includes(g)))).slice(0, 6);
+      document.getElementById("watch-next-grid").innerHTML = related.map((x) => window.renderMovieCard(x)).join("");
+    }
+
+    function renderDownloadStudio() {
+      const m = currentMovie;
+      if (!m.qualities.includes(selectedQuality)) {
+        selectedQuality = m.qualities[m.qualities.length - 1];
+      }
+
+      // Quality pills
+      document.getElementById("quality-selector-grid").innerHTML = m.qualities.map((q) => {
+        const prof = window.FINIX_QUALITY_PROFILES[q];
+        const size = (m.baseSizeGB * prof.factor).toFixed(2);
+        const active = q === selectedQuality;
+        return `
+          <button onclick="selectQuality('${q}')" class="quality-pill text-left p-3.5 rounded-2xl border transition ${active ? "active border-[#ff2e4c]" : "bg-white/5 border-white/10 hover:border-white/25"}">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-black text-base text-white">${q}</span>
+              ${prof.pro ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold badge-4k">4K</span>` : ""}
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">${prof.codec}</p>
+            <p class="text-xs font-bold text-[#f5b942] mt-1.5">${size} GB</p>
+          </button>
+        `;
+      }).join("");
+
+      // Subtitles & Audio dropdowns
+      const subSel = document.getElementById("dl-sub-select");
+      subSel.innerHTML = m.subtitles.map((s) => `<option value="${s}">${s}</option>`).join("");
+      subSel.onchange = updateSummary;
+
+      const audSel = document.getElementById("dl-audio-select");
+      audSel.innerHTML = m.audio.map((a) => `<option value="${a}">${a}</option>`).join("");
+      audSel.onchange = updateSummary;
+
+      // Server mirrors
+      document.getElementById("server-selector-grid").innerHTML = SERVERS.map((srv) => {
+        const active = srv.id === selectedServer;
+        return `
+          <button onclick="selectServer('${srv.id}')" class="text-left p-3.5 rounded-2xl border transition ${active ? "bg-[#ff2e4c]/15 border-[#ff2e4c]" : "bg-white/5 border-white/10 hover:border-white/25"}">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-white">${srv.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/20 text-emerald-400">${srv.tag}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">Ping: ${srv.ping} • ${srv.speed}</p>
+          </button>
+        `;
+      }).join("");
+
+      updateSummary();
+    }
+
+    function selectQuality(q) {
+      selectedQuality = q;
+      renderDownloadStudio();
+    }
+
+    function selectServer(id) {
+      selectedServer = id;
+      renderDownloadStudio();
+    }
+
+    function updateSummary() {
+      const m = currentMovie;
+      const prof = window.FINIX_QUALITY_PROFILES[selectedQuality];
+      const size = (m.baseSizeGB * prof.factor).toFixed(2);
+      const sub = document.getElementById("dl-sub-select").value;
+      const srv = SERVERS.find((s) => s.id === selectedServer);
+
+      const cleanName = m.title.replace(/[^a-zA-Z0-9]+/g, ".");
+      document.getElementById("summary-filename").textContent = `${cleanName}.${m.year}.${selectedQuality}.FINIX.mkv`;
+      document.getElementById("summary-quality-badge").textContent = selectedQuality;
+      document.getElementById("summary-size").textContent = `${size} GB`;
+      document.getElementById("summary-codec").textContent = `${prof.codec} (${prof.bitrate})`;
+      document.getElementById("summary-sub").textContent = sub;
+      document.getElementById("summary-server").textContent = srv.name;
+    }
+
+    function startSimulatedDownload() {
+      clearInterval(dlInterval);
+      dlProgress = 0;
+      dlPaused = false;
+      const panel = document.getElementById("live-dl-panel");
+      panel.classList.remove("hidden");
+      document.getElementById("btn-pause-dl").textContent = window.t("dl_pause");
+      document.getElementById("live-dl-status").textContent = window.t("dl_active_progress");
+
+      const prof = window.FINIX_QUALITY_PROFILES[selectedQuality];
+      const size = (currentMovie.baseSizeGB * prof.factor).toFixed(2);
+      const sub = document.getElementById("dl-sub-select").value;
+
+      dlInterval = setInterval(() => {
+        if (dlPaused) return;
+        const step = Math.random() * 7 + 4;
+        dlProgress = Math.min(100, dlProgress + step);
+        const pct = Math.round(dlProgress);
+        const speed = (115 + Math.random() * 58).toFixed(1);
+        const eta = Math.max(0, Math.ceil((100 - dlProgress) / 10));
+
+        document.getElementById("live-dl-pct").textContent = `${pct}%`;
+        document.getElementById("live-dl-bar").style.width = `${pct}%`;
+        document.getElementById("live-dl-speed").textContent = `${speed} MB/s`;
+        document.getElementById("live-dl-eta").textContent = `ETA ${eta}s`;
+
+        if (dlProgress >= 100) {
+          clearInterval(dlInterval);
+          document.getElementById("live-dl-status").textContent = window.t("dl_completed_msg");
+          document.getElementById("live-dl-speed").textContent = "Complete";
+          document.getElementById("live-dl-eta").textContent = `${size} GB`;
+
+          // Save into FINIX Downloads History
+          const list = window.getDownloads();
+          list.unshift({
+            uid: Date.now(),
+            id: currentMovie.id,
+            title: currentMovie.title,
+            title_si: currentMovie.title_si,
+            quality: selectedQuality,
+            size: `${size} GB`,
+            subtitle: sub,
+            server: SERVERS.find((s) => s.id === selectedServer).name,
+            date: new Date().toLocaleString()
+          });
+          window.saveDownloads(list.slice(0, 20));
+          window.showToast(window.t("dl_completed_msg"), "gold");
+        }
+      }, 180);
+    }
+
+    function togglePauseDownload() {
+      dlPaused = !dlPaused;
+      document.getElementById("btn-pause-dl").textContent = dlPaused ? window.t("dl_resume") : window.t("dl_pause");
+    }
+
+    function cancelActiveDownload() {
+      clearInterval(dlInterval);
+      document.getElementById("live-dl-panel").classList.add("hidden");
+      window.showToast("Download cancelled", "info");
+    }
+
+    function downloadSampleSubtitleFile() {
+      const m = currentMovie;
+      const sub = document.getElementById("dl-sub-select").value;
+      const content = `1\n00:00:05,000 --> 00:00:09,500\nFINIX Official Subtitles (${sub}) — Engineered by SILVA INDUSTRY\n\n2\n00:00:10,000 --> 00:00:15,000\n${m.title} (${m.year}) • ${m.country} • ${selectedQuality}\n${m.tagline_en}\n${m.tagline_si}\n`;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${m.id}-${selectedQuality}-FINIX.srt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      window.showToast(`Downloaded ${m.id}.srt (${sub})`, "success");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initFinixShell("movies");
+      currentMovie = getMovieFromUrl();
+      window.addRecentView(currentMovie.id);
+      renderMovieDetails();
+      renderDownloadStudio();
+
+      window.addEventListener("finix:langchange", () => {
+        renderMovieDetails();
+        renderDownloadStudio();
+      });
+    });
+  </script>
+</body>
+</html>

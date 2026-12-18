@@ -1,0 +1,262 @@
+/* ==========================================================================
+   FINIX — Premium Global Cinema & Download Portal
+   Engineered by SILVA INDUSTRY
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #06070b;
+  --bg-surface: #0d0f17;
+  --bg-elevated: #141724;
+  --bg-glass: rgba(14, 16, 26, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --crimson: #ff2e4c;
+  --crimson-glow: rgba(255, 46, 76, 0.42);
+  --gold: #f5b942;
+  --gold-glow: rgba(245, 185, 66, 0.3);
+  --cyan: #22d3ee;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Outfit', 'Noto Sans Sinhala', system-ui, sans-serif;
+}
+
+html[lang="si"] body {
+  line-height: 1.65;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090f;
+}
+::-webkit-scrollbar-thumb {
+  background: #23283b;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson);
+}
+
+/* Ambient Cinematic Aura */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(255, 46, 76, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(99, 102, 241, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 105%, rgba(245, 185, 66, 0.06), transparent 70%);
+}
+
+/* Glass Surfaces */
+.glass-nav {
+  background: rgba(7, 8, 13, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-nav.scrolled {
+  background: rgba(6, 7, 11, 0.92);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(22, 25, 38, 0.84), rgba(12, 14, 22, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(25, 28, 42, 0.72), rgba(13, 15, 24, 0.94));
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 46, 76, 0.45);
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.75), 0 0 28px -8px rgba(255, 46, 76, 0.25);
+}
+
+/* Primary Buttons */
+.btn-finix {
+  background: linear-gradient(135deg, #ff2e4c 0%, #e11d48 55%, #be123c 100%);
+  color: #fff;
+  box-shadow: 0 8px 25px -6px var(--crimson-glow);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-finix:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -6px rgba(255, 46, 76, 0.6);
+  filter: brightness(1.08);
+}
+.btn-finix:active {
+  transform: translateY(0);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #0b0d14;
+  box-shadow: 0 8px 24px -6px var(--gold-glow);
+  transition: all 0.25s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(245, 185, 66, 0.5);
+}
+
+/* Movie Card Hover & Poster Art */
+.movie-card {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #0e111b;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.38s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(255, 46, 76, 0.55);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.85), 0 0 32px -10px rgba(255, 46, 76, 0.35);
+  z-index: 10;
+}
+
+.movie-card .poster-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(8px);
+}
+
+.movie-card:hover .poster-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.movie-card .poster-art {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.movie-card:hover .poster-art {
+  transform: scale(1.06);
+}
+
+/* Horizontal Scroll Rails */
+.rail-scroll {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+}
+.rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+.rail-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+/* Hero Transitions */
+.hero-slide {
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(6, 7, 11, 0.96) 0%, rgba(6, 7, 11, 0.78) 42%, rgba(6, 7, 11, 0.25) 100%),
+    linear-gradient(0deg, #06070b 0%, rgba(6, 7, 11, 0.45) 28%, transparent 65%);
+}
+
+/* Shimmer / Progress Animation */
+@keyframes progressStripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+.progress-striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.18) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.18) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 40px 40px;
+  animation: progressStripe 1s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--crimson);
+  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Select dropdown dark styling */
+select option {
+  background-color: #0e101a;
+  color: #f8fafc;
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-enter {
+  animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Quality Pill Active */
+.quality-pill.active {
+  background: linear-gradient(135deg, rgba(255, 46, 76, 0.22), rgba(245, 185, 66, 0.12));
+  border-color: var(--crimson);
+  box-shadow: 0 0 20px -4px rgba(255, 46, 76, 0.45);
+}
+
+/* Custom badge glow */
+.badge-4k {
+  background: linear-gradient(135deg, #f5b942, #ea580c);
+  color: #08090e;
+}

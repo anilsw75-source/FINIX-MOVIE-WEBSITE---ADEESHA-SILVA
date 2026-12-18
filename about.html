@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILVA INDUSTRY & Request Movie — FINIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/finix.css" />
+</head>
+<body class="relative selection:bg-[#ff2e4c] selection:text-white">
+  <div class="ambient-backdrop"></div>
+  <div id="finix-nav-root"></div>
+
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-14">
+
+    <!-- Brand Hero -->
+    <section class="glass-panel rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-white/10">
+      <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-[#ff2e4c]/15 blur-3xl pointer-events-none"></div>
+      <div class="max-w-3xl space-y-5 relative z-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5b942]/15 border border-[#f5b942]/35 text-[#f5b942] text-xs font-extrabold tracking-widest uppercase" data-i18n="about_badge">POWERED BY SILVA INDUSTRY</span>
+        <h1 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight" data-i18n="about_title">Crafting the Future of Global Cinema Access</h1>
+        <p class="text-slate-300 text-base leading-relaxed" data-i18n="about_desc"></p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="movies.html" class="btn-finix px-6 py-3 rounded-xl text-sm font-extrabold" data-i18n="nav_movies">All Movies</a>
+          <a href="#request" class="px-6 py-3 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition" data-i18n="about_req_title">Request a Movie</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-3xl p-7 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-[#ff2e4c]/20 text-[#ff2e4c] flex items-center justify-center text-2xl">🌍</div>
+        <h3 class="font-display font-extrabold text-xl text-white">All Countries Cinema</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">From Sri Lankan Sinhala classics & modern hits to Hollywood, Bollywood, Tamil, Korean, Japanese Anime, UK, French, Spanish, German & Thai cinema.</p>
+      </div>
+      <div class="glass-card rounded-3xl p-7 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-[#f5b942]/20 text-[#f5b942] flex items-center justify-center text-2xl">⚡</div>
+        <h3 class="font-display font-extrabold text-xl text-white">4K HDR Download Studio</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">Multi-bitrate encoding from 480p mobile saves up to 2160p 4K HEVC HDR, paired with instant mirror switching and synced .SRT subtitle packs.</p>
+      </div>
+      <div class="glass-card rounded-3xl p-7 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl">🇱🇰</div>
+        <h3 class="font-display font-extrabold text-xl text-white">සිංහල & English Bilingual</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">Designed natively for both Sinhala and English audiences with instant live language switching across every page, catalog, and download studio.</p>
+      </div>
+    </section>
+
+    <!-- Request a Movie Form + Server Status -->
+    <section id="request" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-9 space-y-6">
+        <div>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-white" data-i18n="about_req_title">Request a Movie or Report a Link</h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="about_req_sub"></p>
+        </div>
+
+        <form onsubmit="submitMovieRequest(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="about_req_name">Your Name</label>
+              <input id="req-name" required type="text" placeholder="Adeesha Silva" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="about_req_movie">Movie / Series Title & Country</label>
+              <input id="req-title" required type="text" placeholder="e.g., Interstellar (USA) / Walampoori (Sri Lanka)" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="about_req_notes">Preferred Quality / Sinhala Subtitle Request</label>
+            <textarea id="req-notes" rows="3" placeholder="1080p or 2160p 4K + Sinhala .SRT subtitle..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]"></textarea>
+          </div>
+          <button type="submit" class="btn-finix px-6 py-3.5 rounded-xl text-sm font-extrabold" data-i18n="about_req_submit">Send Request to SILVA INDUSTRY</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-7 sm:p-9 space-y-5">
+        <h3 class="font-display font-extrabold text-xl text-white">SILVA INDUSTRY Global CDN Nodes</h3>
+        <div class="space-y-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-white">🇱🇰 Colombo Edge Node (LK-01)</p>
+              <p class="text-slate-400 mt-0.5">Ping: 14ms • 10 Gbps Fiber</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">Online</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-white">🇸🇬 Singapore Asia Hub (SG-04)</p>
+              <p class="text-slate-400 mt-0.5">Ping: 29ms • 40 Gbps Backbone</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">Online</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-white">🇩🇪 Frankfurt EU Mirror (DE-02)</p>
+              <p class="text-slate-400 mt-0.5">Ping: 78ms • 25 Gbps Backbone</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">Online</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-white">🇺🇸 US East Vault (US-09)</p>
+              <p class="text-slate-400 mt-0.5">Ping: 112ms • 40 Gbps Backbone</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">Online</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="finix-footer-root"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function submitMovieRequest(e) {
+      e.preventDefault();
+      e.target.reset();
+      window.showToast(window.t("about_req_sent"), "gold");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initFinixShell("about");
+    });
+  </script>
+</body>
+</html>

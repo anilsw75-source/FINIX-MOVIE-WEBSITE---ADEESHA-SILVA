@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINIX — Global Cinema & 4K Download Portal | SILVA INDUSTRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/finix.css" />
+</head>
+<body class="relative selection:bg-[#ff2e4c] selection:text-white">
+  <div class="ambient-backdrop"></div>
+  <div id="finix-nav-root"></div>
+
+  <!-- HERO CINEMATIC SHOWCASE -->
+  <section class="relative min-h-[86vh] sm:min-h-[90vh] flex items-end pt-24 pb-12 overflow-hidden">
+    <!-- Dynamic Hero Background Image -->
+    <div id="hero-bg-wrap" class="absolute inset-0 z-0">
+      <img id="hero-bg-img" src="assets/images/hero-epic.jpg" alt="FINIX Featured Movie" class="hero-slide w-full h-full object-cover object-center scale-105" />
+      <div class="hero-vignette absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <!-- Left Hero Metadata & CTAs -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-[#ff2e4c] animate-pulse"></span>
+            <span class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#f5b942]" data-i18n="hero_featured">FEATURED GLOBAL PREMIERE</span>
+          </div>
+
+          <h1 id="hero-title" class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.03] drop-shadow-2xl">
+            Oppenheimer
+          </h1>
+
+          <div id="hero-meta" class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-200">
+            <!-- Populated by JS -->
+          </div>
+
+          <p id="hero-synopsis" class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed line-clamp-3">
+            <!-- Populated by JS -->
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a id="hero-download-btn" href="movie.html?id=oppenheimer#download-studio" class="btn-finix px-6 py-3.5 rounded-2xl text-sm font-extrabold flex items-center gap-2.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+              <span data-i18n="hero_watch_download">Download & Details</span>
+            </a>
+            <button id="hero-trailer-btn" onclick="window.openTrailerModal('oppenheimer')" class="px-5 py-3.5 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white flex items-center gap-2 transition">
+              <svg class="w-5 h-5 text-[#f5b942]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span data-i18n="hero_trailer">Watch Trailer</span>
+            </button>
+            <button id="hero-list-btn" onclick="window.toggleCurrentHeroWatchlist()" class="px-5 py-3.5 rounded-2xl text-sm font-bold bg-black/50 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white flex items-center gap-2 transition">
+              <span id="hero-list-icon">+</span>
+              <span id="hero-list-label" data-i18n="hero_add_list">Add to My List</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Slide Switcher Cards -->
+        <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-3">
+          <div id="hero-thumbs" class="grid grid-cols-4 gap-2.5 w-full max-w-md">
+            <!-- Populated by JS -->
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>FINIX 4K HDR Showcase</span>
+            <span>•</span>
+            <span class="text-[#f5b942] font-semibold">SILVA INDUSTRY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16 mt-6">
+
+    <!-- ALL COUNTRIES QUICK HUB -->
+    <section>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-7 rounded-full bg-[#ff2e4c]"></span>
+            <span data-i18n="sec_countries_title">Cinema From Every Nation</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="sec_countries_sub"></p>
+        </div>
+        <a href="movies.html" class="text-xs font-bold text-[#ff2e4c] hover:text-white flex items-center gap-1 transition shrink-0">
+          <span data-i18n="sec_view_all">View All</span> →
+        </a>
+      </div>
+      <div id="countries-strip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TRENDING WORLDWIDE RAIL -->
+    <section>
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-7 rounded-full bg-[#ff2e4c]"></span>
+            <span data-i18n="sec_trending_title">Trending Worldwide</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="sec_trending_sub"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="scrollRail('rail-trending', -1)" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-white hover:border-[#ff2e4c] transition">‹</button>
+          <button onclick="scrollRail('rail-trending', 1)" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-white hover:border-[#ff2e4c] transition">›</button>
+          <a href="movies.html?sort=popular" class="ml-2 text-xs font-bold text-[#ff2e4c] hover:text-white transition" data-i18n="sec_view_all">View All</a>
+        </div>
+      </div>
+      <div id="rail-trending" class="rail-scroll"></div>
+    </section>
+
+    <!-- JUST RELEASED IN 4K RAIL -->
+    <section>
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-7 rounded-full bg-[#f5b942]"></span>
+            <span data-i18n="sec_released_title">Just Released in 4K</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="sec_released_sub"></p>
+        </div>
+        <a href="movies.html?sort=newest" class="text-xs font-bold text-[#f5b942] hover:text-white transition shrink-0" data-i18n="sec_view_all">View All →</a>
+      </div>
+      <div id="rail-released" class="rail-scroll"></div>
+    </section>
+
+    <!-- ULTRA DOWNLOAD ENGINE SPOTLIGHT BANNER -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-white/10">
+      <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#ff2e4c]/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-[#f5b942]/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#ff2e4c]/20 border border-[#ff2e4c]/40 text-[#ff2e4c] text-[11px] font-extrabold tracking-widest uppercase" data-i18n="banner_dl_badge"></span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-white leading-tight" data-i18n="banner_dl_title"></h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="banner_dl_desc"></p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="movie.html?id=dune-part-two#download-studio" class="btn-finix px-6 py-3 rounded-xl text-sm font-extrabold" data-i18n="banner_dl_explore">Browse 4K Library</a>
+            <a href="downloads.html" class="px-6 py-3 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition" data-i18n="banner_dl_cta">Open Download Center</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-xs text-slate-400">Max Resolution</p>
+            <p class="font-display font-black text-2xl text-[#f5b942] mt-1">2160p 4K</p>
+            <p class="text-[11px] text-slate-400 mt-1">HEVC 10-bit HDR</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-xs text-slate-400">Subtitles</p>
+            <p class="font-display font-black text-2xl text-white mt-1">සිංහල + EN</p>
+            <p class="text-[11px] text-slate-400 mt-1">Synced .SRT Packs</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-xs text-slate-400">CDN Mirrors</p>
+            <p class="font-display font-black text-2xl text-emerald-400 mt-1">180 MB/s</p>
+            <p class="text-[11px] text-slate-400 mt-1">Asia & Global Edge</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-xs text-slate-400">Global Regions</p>
+            <p class="font-display font-black text-2xl text-[#ff2e4c] mt-1">10+ Nations</p>
+            <p class="text-[11px] text-slate-400 mt-1">SILVA INDUSTRY Curated</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SRI LANKAN & ASIAN SPOTLIGHT -->
+    <section>
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-7 rounded-full bg-emerald-400"></span>
+            <span data-i18n="sec_srilanka_asia_title">Sri Lankan & Asian Spotlight</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="sec_srilanka_asia_sub"></p>
+        </div>
+        <a href="movies.html?country=Sri%20Lanka" class="text-xs font-bold text-emerald-400 hover:text-white transition shrink-0" data-i18n="sec_view_all">View All →</a>
+      </div>
+      <div id="rail-asia" class="rail-scroll"></div>
+    </section>
+
+    <!-- TOP RATED IMDB LEGENDS -->
+    <section>
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-7 rounded-full bg-indigo-400"></span>
+            <span data-i18n="sec_top_imdb_title">Top Rated IMDb Legends</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="sec_top_imdb_sub"></p>
+        </div>
+        <a href="movies.html?sort=rating" class="text-xs font-bold text-indigo-400 hover:text-white transition shrink-0" data-i18n="sec_view_all">View All →</a>
+      </div>
+      <div id="rail-imdb" class="rail-scroll"></div>
+    </section>
+
+    <!-- GENRES EXPLORER -->
+    <section>
+      <h2 class="font-display font-extrabold text-2xl text-white mb-5" data-i18n="sec_genres_title">Explore by Genre</h2>
+      <div id="genres-grid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5"></div>
+    </section>
+
+  </main>
+
+  <div id="finix-footer-root"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const heroSlides = window.FINIX_MOVIES.filter((m) => m.featured);
+    let currentHeroIdx = 0;
+    let heroTimer = null;
+
+    function scrollRail(id, dir) {
+      const el = document.getElementById(id);
+      if (el) el.scrollBy({ left: dir * 640, behavior: "smooth" });
+    }
+
+    function renderHero(idx) {
+      currentHeroIdx = idx % heroSlides.length;
+      const item = heroSlides[currentHeroIdx];
+      const country = window.getCountryInfo(item.country);
+      const inList = window.isInWatchlist(item.id);
+
+      const bgImg = document.getElementById("hero-bg-img");
+      bgImg.style.opacity = "0.2";
+      setTimeout(() => {
+        bgImg.src = item.heroImage;
+        bgImg.style.opacity = "1";
+      }, 150);
+
+      document.getElementById("hero-title").textContent = window.getLocalizedTitle(item);
+      document.getElementById("hero-synopsis").textContent = window.FINIX_LANG === "si" ? item.synopsis_si : item.synopsis_en;
+
+      document.getElementById("hero-meta").innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-[#f5b942] text-[#07080d] font-extrabold text-xs">★ ${item.rating.toFixed(1)} IMDb</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">${country.flag} ${window.FINIX_LANG === "si" ? country.name_si : country.name_en}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">${item.year}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">${item.runtime} ${window.t("min_unit")}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[#ff2e4c]/25 border border-[#ff2e4c]/50 text-[#ff8fa3] font-bold">${item.maxQuality}</span>
+        <span class="text-slate-300">${item.genres.join(" • ")}</span>
+      `;
+
+      document.getElementById("hero-download-btn").href = `movie.html?id=${item.id}#download-studio`;
+      document.getElementById("hero-trailer-btn").setAttribute("onclick", `window.openTrailerModal('${item.id}')`);
+
+      document.getElementById("hero-list-icon").textContent = inList ? "✓" : "+";
+      document.getElementById("hero-list-label").textContent = inList ? window.t("hero_in_list") : window.t("hero_add_list");
+
+      document.getElementById("hero-thumbs").innerHTML = heroSlides.map((s, i) => `
+        <button onclick="selectHeroSlide(${i})" class="group relative rounded-xl overflow-hidden aspect-[16/10] border-2 transition ${i === currentHeroIdx ? "border-[#ff2e4c] scale-105 shadow-lg shadow-[#ff2e4c]/30" : "border-white/15 opacity-60 hover:opacity-100"}">
+          <img src="${s.heroImage}" alt="${s.title}" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+          <span class="absolute bottom-1 left-1.5 right-1.5 text-[10px] font-bold text-white truncate text-left">${s.title}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectHeroSlide(i) {
+      renderHero(i);
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => renderHero(currentHeroIdx + 1), 7000);
+    }
+
+    window.toggleCurrentHeroWatchlist = function () {
+      const item = heroSlides[currentHeroIdx];
+      window.toggleWatchlist(item.id);
+      renderHero(currentHeroIdx);
+    };
+
+    function renderHomeSections() {
+      // Countries Grid
+      document.getElementById("countries-strip").innerHTML = window.FINIX_COUNTRIES.map((c) => `
+        <a href="movies.html?country=${encodeURIComponent(c.id)}" class="glass-card rounded-2xl p-3 text-center group">
+          <div class="text-2xl sm:text-3xl mb-1.5 group-hover:scale-110 transition">${c.flag}</div>
+          <p class="font-display font-bold text-xs text-white truncate">${window.FINIX_LANG === "si" ? c.name_si : c.name_en}</p>
+          <p class="text-[10px] text-slate-400 truncate mt-0.5">${c.countLabel}</p>
+        </a>
+      `).join("");
+
+      // Trending Rail
+      const trending = window.FINIX_MOVIES.filter((m) => m.trending).sort((a, b) => b.popularity - a.popularity);
+      document.getElementById("rail-trending").innerHTML = trending.map((m) => window.renderMovieCard(m, { rail: true })).join("");
+
+      // Just Released Rail
+      const released = [...window.FINIX_MOVIES].sort((a, b) => b.year - a.year || b.popularity - a.popularity).slice(0, 10);
+      document.getElementById("rail-released").innerHTML = released.map((m) => window.renderMovieCard(m, { rail: true })).join("");
+
+      // Sri Lanka & Asian Spotlight Rail
+      const asia = window.FINIX_ALL_ITEMS.filter((m) => ["Sri Lanka", "India", "South Korea", "Japan", "Thailand"].includes(m.country));
+      document.getElementById("rail-asia").innerHTML = asia.map((m) => window.renderMovieCard(m, { rail: true })).join("");
+
+      // Top Rated IMDb
+      const imdb = [...window.FINIX_MOVIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
+      document.getElementById("rail-imdb").innerHTML = imdb.map((m) => window.renderMovieCard(m, { rail: true })).join("");
+
+      // Genres Grid
+      document.getElementById("genres-grid").innerHTML = window.FINIX_GENRES.map((g) => `
+        <a href="movies.html?genre=${encodeURIComponent(g.id)}" class="glass-card rounded-xl px-3 py-3 text-center font-display font-bold text-xs sm:text-sm text-slate-200 hover:text-white">
+          ${window.FINIX_LANG === "si" ? g.si : g.en}
+        </a>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initFinixShell("home");
+      renderHero(0);
+      renderHomeSections();
+      heroTimer = setInterval(() => renderHero(currentHeroIdx + 1), 7000);
+
+      window.addEventListener("finix:langchange", () => {
+        renderHero(currentHeroIdx);
+        renderHomeSections();
+      });
+      window.addEventListener("finix:statechange", () => {
+        renderHero(currentHeroIdx);
+        renderHomeSections();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Movies & Countries — FINIX | SILVA INDUSTRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/finix.css" />
+</head>
+<body class="relative selection:bg-[#ff2e4c] selection:text-white">
+  <div class="ambient-backdrop"></div>
+  <div id="finix-nav-root"></div>
+
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-8">
+    <!-- Page Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff2e4c]/15 border border-[#ff2e4c]/30 text-[#ff2e4c] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+          <span>🌍 10+ Countries • 4K HDR & Sinhala Subtitles</span>
+        </div>
+        <h1 class="font-display font-black text-3xl sm:text-5xl text-white" data-i18n="movies_title">Global Cinema Catalog</h1>
+        <p class="text-slate-400 text-sm sm:text-base mt-1.5" data-i18n="movies_subtitle"></p>
+      </div>
+
+      <!-- View Switcher & Result Count -->
+      <div class="flex items-center gap-3 self-start lg:self-end">
+        <div class="text-xs font-semibold text-slate-400 px-3 py-2 rounded-xl glass-panel">
+          <span data-i18n="showing_results">Showing</span>
+          <strong id="result-count" class="text-white mx-1">0</strong>
+          <span data-i18n="titles_label">titles</span>
+        </div>
+        <div class="flex p-1 rounded-xl glass-panel">
+          <button id="btn-grid-view" onclick="setViewMode('grid')" class="p-2 rounded-lg bg-[#ff2e4c] text-white transition" title="Grid View">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          </button>
+          <button id="btn-list-view" onclick="setViewMode('list')" class="p-2 rounded-lg text-slate-400 hover:text-white transition" title="List View">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Country Quick Pills -->
+    <div id="country-filter-pills" class="flex flex-wrap gap-2"></div>
+
+    <!-- Advanced Filter Bar -->
+    <div class="glass-panel rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+      <!-- Search -->
+      <div class="lg:col-span-2 relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="f-search" type="text" data-i18n-placeholder="filter_search" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#ff2e4c]" />
+      </div>
+
+      <!-- Country Select -->
+      <select id="f-country" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]"></select>
+
+      <!-- Genre Select -->
+      <select id="f-genre" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]"></select>
+
+      <!-- Quality Select -->
+      <select id="f-quality" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]">
+        <option value="all" data-i18n="filter_all_qualities">All Qualities</option>
+        <option value="2160p">2160p 4K HDR</option>
+        <option value="1440p">1440p QHD</option>
+        <option value="1080p">1080p Full HD</option>
+        <option value="720p">720p HD</option>
+      </select>
+
+      <!-- Sort + Reset -->
+      <div class="flex gap-2">
+        <select id="f-sort" class="flex-1 px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff2e4c]">
+          <option value="popular" data-i18n="sort_popular">Most Popular</option>
+          <option value="rating" data-i18n="sort_rating">Top IMDb Rating</option>
+          <option value="newest" data-i18n="sort_newest">Newest</option>
+          <option value="title" data-i18n="sort_title">Title A-Z</option>
+        </select>
+        <button onclick="resetFilters()" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-[#ff2e4c]/20 border border-white/10 hover:border-[#ff2e4c]/50 text-xs font-bold text-slate-300 hover:text-white transition" title="Reset">↺</button>
+      </div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="catalog-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden glass-panel rounded-3xl p-12 text-center space-y-3">
+      <div class="text-4xl">🎬</div>
+      <h3 class="font-display font-bold text-xl text-white" data-i18n="no_results_title">No Matching Movies Found</h3>
+      <p class="text-sm text-slate-400" data-i18n="no_results_desc"></p>
+      <button onclick="resetFilters()" class="btn-finix px-5 py-2.5 rounded-xl text-xs font-bold mt-2" data-i18n="filter_reset">Reset Filters</button>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination-bar" class="flex items-center justify-center gap-2 pt-4"></div>
+  </main>
+
+  <div id="finix-footer-root"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let viewMode = "grid";
+    let currentPage = 1;
+    const PAGE_SIZE = 18;
+
+    function populateFilterSelects() {
+      const cSel = document.getElementById("f-country");
+      const prevC = cSel.value || "all";
+      cSel.innerHTML = `<option value="all">${window.t("filter_all_countries")}</option>` +
+        window.FINIX_COUNTRIES.map((c) => `<option value="${c.id}">${c.flag} ${window.FINIX_LANG === "si" ? c.name_si : c.name_en}</option>`).join("");
+      cSel.value = prevC;
+
+      const gSel = document.getElementById("f-genre");
+      const prevG = gSel.value || "all";
+      gSel.innerHTML = `<option value="all">${window.t("filter_all_genres")}</option>` +
+        window.FINIX_GENRES.map((g) => `<option value="${g.id}">${window.FINIX_LANG === "si" ? g.si : g.en}</option>`).join("");
+      gSel.value = prevG;
+    }
+
+    function renderCountryPills() {
+      const selected = document.getElementById("f-country").value;
+      const pills = [
+        `<button onclick="selectCountryPill('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${selected === "all" ? "bg-[#ff2e4c] border-[#ff2e4c] text-white shadow-lg shadow-[#ff2e4c]/30" : "glass-panel text-slate-300 hover:text-white border-white/10"}">🌍 ${window.t("filter_all_countries")}</button>`
+      ];
+      window.FINIX_COUNTRIES.forEach((c) => {
+        const active = selected === c.id;
+        pills.push(`
+          <button onclick="selectCountryPill('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${active ? "bg-[#ff2e4c] border-[#ff2e4c] text-white shadow-lg shadow-[#ff2e4c]/30" : "glass-panel text-slate-300 hover:text-white border-white/10"}">
+            <span>${c.flag}</span>
+            <span>${window.FINIX_LANG === "si" ? c.name_si : c.name_en}</span>
+          </button>
+        `);
+      });
+      document.getElementById("country-filter-pills").innerHTML = pills.join("");
+    }
+
+    function selectCountryPill(id) {
+      document.getElementById("f-country").value = id;
+      currentPage = 1;
+      renderCountryPills();
+      renderCatalog();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const gBtn = document.getElementById("btn-grid-view");
+      const lBtn = document.getElementById("btn-list-view");
+      if (mode === "grid") {
+        gBtn.className = "p-2 rounded-lg bg-[#ff2e4c] text-white transition";
+        lBtn.className = "p-2 rounded-lg text-slate-400 hover:text-white transition";
+      } else {
+        lBtn.className = "p-2 rounded-lg bg-[#ff2e4c] text-white transition";
+        gBtn.className = "p-2 rounded-lg text-slate-400 hover:text-white transition";
+      }
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      document.getElementById("f-search").value = "";
+      document.getElementById("f-country").value = "all";
+      document.getElementById("f-genre").value = "all";
+      document.getElementById("f-quality").value = "all";
+      document.getElementById("f-sort").value = "popular";
+      currentPage = 1;
+      renderCountryPills();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("f-search").value.trim().toLowerCase();
+      const country = document.getElementById("f-country").value;
+      const genre = document.getElementById("f-genre").value;
+      const quality = document.getElementById("f-quality").value;
+      const sort = document.getElementById("f-sort").value;
+
+      let list = window.FINIX_MOVIES.filter((m) => {
+        if (country !== "all" && m.country !== country) return false;
+        if (genre !== "all" && !m.genres.includes(genre)) return false;
+        if (quality !== "all" && !m.qualities.includes(quality)) return false;
+        if (q) {
+          const match =
+            m.title.toLowerCase().includes(q) ||
+            (m.title_si && m.title_si.toLowerCase().includes(q)) ||
+            m.director.toLowerCase().includes(q) ||
+            m.country.toLowerCase().includes(q) ||
+            m.cast.some((c) => c.toLowerCase().includes(q));
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      if (sort === "popular") list.sort((a, b) => b.popularity - a.popularity);
+      else if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+      else if (sort === "newest") list.sort((a, b) => b.year - a.year || b.rating - a.rating);
+      else if (sort === "title") list.sort((a, b) => a.title.localeCompare(b.title));
+
+      document.getElementById("result-count").textContent = list.length;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = 1;
+      const pageItems = list.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+      const container = document.getElementById("catalog-container");
+      const empty = document.getElementById("empty-state");
+
+      if (!pageItems.length) {
+        container.innerHTML = "";
+        empty.classList.remove("hidden");
+      } else {
+        empty.classList.add("hidden");
+        if (viewMode === "grid") {
+          container.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5";
+          container.innerHTML = pageItems.map((m) => window.renderMovieCard(m)).join("");
+        } else {
+          container.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+          container.innerHTML = pageItems.map((m) => {
+            const c = window.getCountryInfo(m.country);
+            const syn = window.FINIX_LANG === "si" ? m.synopsis_si : m.synopsis_en;
+            return `
+              <div class="glass-card rounded-2xl p-3.5 flex gap-4 items-center">
+                <img src="${m.heroImage || window.generatePosterSvgUri(m)}" alt="${m.title}" class="w-24 h-34 object-cover rounded-xl shrink-0 border border-white/10"/>
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display font-bold text-white text-base truncate">${window.getLocalizedTitle(m)}</h3>
+                    <span class="text-xs font-extrabold text-[#f5b942] shrink-0">★ ${m.rating.toFixed(1)}</span>
+                  </div>
+                  <p class="text-xs text-slate-400">${c.flag} ${m.country} • ${m.year} • ${m.runtime} ${window.t("min_unit")} • <span class="text-[#ff2e4c] font-bold">${m.maxQuality}</span></p>
+                  <p class="text-xs text-slate-300 line-clamp-2">${syn}</p>
+                  <div class="pt-1 flex items-center gap-2">
+                    <a href="movie.html?id=${m.id}#download-studio" class="btn-finix px-3.5 py-1.5 rounded-lg text-xs font-bold">${window.t("quick_download")}</a>
+                    <a href="movie.html?id=${m.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white">${window.t("quick_details")}</a>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // Pagination
+      const pBar = document.getElementById("pagination-bar");
+      if (totalPages <= 1) {
+        pBar.innerHTML = "";
+      } else {
+        pBar.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => `
+          <button onclick="currentPage = ${p}; renderCatalog(); window.scrollTo({top: 0, behavior:'smooth'})" class="w-9 h-9 rounded-xl text-xs font-bold border transition ${p === currentPage ? "bg-[#ff2e4c] border-[#ff2e4c] text-white" : "glass-panel text-slate-300 hover:text-white border-white/10"}">${p}</button>
+        `).join("");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initFinixShell("movies");
+      populateFilterSelects();
+
+      // Apply URL query parameters if any
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("country")) document.getElementById("f-country").value = params.get("country");
+      if (params.get("genre")) document.getElementById("f-genre").value = params.get("genre");
+      if (params.get("sort")) document.getElementById("f-sort").value = params.get("sort");
+
+      renderCountryPills();
+      renderCatalog();
+
+      ["f-search", "f-country", "f-genre", "f-quality", "f-sort"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          currentPage = 1;
+          renderCountryPills();
+          renderCatalog();
+        });
+      });
+
+      window.addEventListener("finix:langchange", () => {
+        populateFilterSelects();
+        renderCountryPills();
+        renderCatalog();
+      });
+      window.addEventListener("finix:statechange", renderCatalog);
+    });
+  </script>
+</body>
+</html>
